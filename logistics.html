@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Logistics Management System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 650px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h2 {
+            text-align: center;
+            color: #176b87;
+        }
+
+        h3 {
+            color: #176b87;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 7px 3px;
+            background-color: #176b87;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d4f68;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .checkbox-area input {
+            width: auto;
+        }
+
+        .section {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .receipt {
+            background: #e8f5e9;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        hr {
+            margin: 20px 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <div class="container" id="login">
+
+        <h2>Logistics Management Login</h2>
+
+        <form onsubmit="login(); return false;">
+
+            <label>Username</label>
+
+            <input type="text" id="username"
+                   placeholder="Enter username">
+
+            <label>Password</label>
+
+            <input type="password" id="password"
+                   placeholder="Enter password">
+
+            <button type="submit" id="loginBtn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginError" class="error"></p>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="container hidden" id="dashboard">
+
+        <h2>Logistics Management Dashboard</h2>
+
+        <h3>Welcome to Logistics Management System</h3>
+
+        <p>Total Shipments: <span id="totalShipments">0</span></p>
+
+        <p>Total Drivers: <span id="totalDrivers">0</span></p>
+
+        <p>Delivered Shipments: <span id="deliveredShipments">0</span></p>
+
+        <p>Successful Payments: <span id="successfulPayments">0</span></p>
+
+
+        <!-- SHIPMENT MANAGEMENT -->
+
+        <div class="section">
+
+            <h3>Shipment Management</h3>
+
+            <label>Shipment ID</label>
+
+            <input type="text" id="shipmentId"
+                   placeholder="Enter shipment ID">
+
+            <label>Customer Name</label>
+
+            <input type="text" id="customerName"
+                   placeholder="Enter customer name">
+
+            <label>Contact Number</label>
+
+            <input type="text" id="contactNumber"
+                   placeholder="Enter contact number">
+
+            <label>Pickup Location</label>
+
+            <input type="text" id="pickupLocation"
+                   placeholder="Enter pickup location">
+
+            <label>Destination</label>
+
+            <input type="text" id="destination"
+                   placeholder="Enter destination">
+
+            <label>Shipment Date</label>
+
+            <input type="date" id="shipmentDate">
+
+            <label>Package Type</label>
+
+            <select id="packageType">
+
+                <option value="">Select Package</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Documents">Documents</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Furniture">Furniture</option>
+
+            </select>
+
+            <div class="checkbox-area">
+
+                <input type="checkbox" id="fragile">
+
+                <label for="fragile">Fragile Package</label>
+
+            </div>
+
+            <button id="addShipment" onclick="addShipment()">
+                Add Shipment
+            </button>
+
+            <p id="shipmentMessage" class="message"></p>
+
+            <p id="shipmentList"></p>
+
+        </div>
+
+
+        <!-- DRIVER MANAGEMENT -->
+
+        <div class="section">
+
+            <h3>Driver Management</h3>
+
+            <label>Driver ID</label>
+
+            <input type="text" id="driverId"
+                   placeholder="Enter driver ID">
+
+            <label>Driver Name</label>
+
+            <input type="text" id="driverName"
+                   placeholder="Enter driver name">
+
+            <label>Contact Number</label>
+
+            <input type="text" id="driverContact"
+                   placeholder="Enter contact number">
+
+            <label>Vehicle Number</label>
+
+            <input type="text" id="vehicleNumber"
+                   placeholder="Enter vehicle number">
+
+            <button id="addDriver" onclick="addDriver()">
+                Add Driver
+            </button>
+
+            <p id="driverMessage" class="message"></p>
+
+            <p id="driverList"></p>
+
+        </div>
+
+
+        <!-- DRIVER ASSIGNMENT -->
+
+        <div class="section">
+
+            <h3>Driver Assignment</h3>
+
+            <label>Select Shipment</label>
+
+            <select id="assignShipment">
+
+                <option value="">Select Shipment</option>
+
+            </select>
+
+            <label>Select Driver</label>
+
+            <select id="assignDriver">
+
+                <option value="">Select Driver</option>
+
+            </select>
+
+            <button id="assignDriverBtn" onclick="assignDriver()">
+                Assign Driver
+            </button>
+
+            <p id="assignMessage" class="message"></p>
+
+        </div>
+
+
+        <!-- SHIPMENT TRACKING -->
+
+        <div class="section">
+
+            <h3>Shipment Tracking</h3>
+
+            <label>Enter Shipment ID</label>
+
+            <input type="text" id="trackShipmentId"
+                   placeholder="Enter shipment ID">
+
+            <button id="trackBtn" onclick="trackShipment()">
+                Track Shipment
+            </button>
+
+            <p id="trackingMessage" class="message"></p>
+
+            <p id="trackCustomer"></p>
+
+            <p id="trackDestination"></p>
+
+            <p id="trackDriver"></p>
+
+            <label>Delivery Status</label>
+
+            <select id="orderStatus">
+
+                <option value="Pending">Pending</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Delivered">Delivered</option>
+
+            </select>
+
+            <button id="updateDelivery" onclick="updateDelivery()">
+                Update Delivery Status
+            </button>
+
+            <p id="deliveryMessage" class="message"></p>
+
+        </div>
+
+
+        <!-- PAYMENT MANAGEMENT -->
+
+        <div class="section">
+
+            <h3>Payment Management</h3>
+
+            <label>Payment ID</label>
+
+            <input type="text" id="paymentId"
+                   placeholder="Enter payment ID">
+
+            <label>Shipment ID</label>
+
+            <input type="text" id="paymentShipmentId"
+                   placeholder="Enter shipment ID">
+
+            <label>Customer Name</label>
+
+            <input type="text" id="paymentCustomer"
+                   placeholder="Enter customer name">
+
+            <label>Amount</label>
+
+            <input type="number" id="amount"
+                   placeholder="Enter amount">
+
+            <label>Payment Method</label>
+
+            <select id="paymentMethod">
+
+                <option value="">Select Payment Method</option>
+                <option value="GPay">GPay</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+
+            </select>
+
+            <button id="addPayment" onclick="addPayment()">
+                Add Payment
+            </button>
+
+            <p id="paymentMessage" class="message"></p>
+
+            <p id="paymentList"></p>
+
+            <button id="successfulBtn" onclick="markSuccessful()">
+                Mark Successful
+            </button>
+
+            <button id="failedBtn" onclick="markFailed()">
+                Mark Failed
+            </button>
+
+            <button id="receiptBtn" onclick="generateReceipt()">
+                Generate Receipt
+            </button>
+
+            <div id="receipt" class="receipt hidden">
+
+                <h3>Payment Receipt</h3>
+
+                <p id="receiptId"></p>
+
+                <p id="receiptShipment"></p>
+
+                <p id="receiptCustomer"></p>
+
+                <p id="receiptAmount"></p>
+
+                <p id="receiptMethod"></p>
+
+                <p id="receiptStatus"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORT MANAGEMENT -->
+
+        <div class="section">
+
+            <h3>Logistics Reports</h3>
+
+            <button id="generateReport" onclick="generateReport()">
+                Generate Report
+            </button>
+
+            <p id="reportShipments"></p>
+
+            <p id="reportDrivers"></p>
+
+            <p id="reportDelivered"></p>
+
+            <p id="reportPayments"></p>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="section">
+
+            <h3>Navigation</h3>
+
+            <button id="helpPageBtn" onclick="showPage('help')">
+                Help Page
+            </button>
+
+            <button id="homePageBtn" onclick="showPage('home')">
+                Home Page
+            </button>
+
+        </div>
+
+
+        <!-- WINDOW HANDLING -->
+
+        <div class="section">
+
+            <h3>Window Handling</h3>
+
+            <button id="openWindowBtn" onclick="openHelpWindow()">
+                Open New Window
+            </button>
+
+        </div>
+
+
+        <button id="logoutBtn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- HELP PAGE -->
+
+    <div class="container hidden" id="helpPage">
+
+        <h2>Logistics Help Page</h2>
+
+        <p id="helpText">
+            Welcome to Logistics Management Help Section.
+        </p>
+
+        <button onclick="showPage('home')">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+
+    <script>
+
+        var shipments = [];
+        var drivers = [];
+        var payments = [];
+
+        var currentShipment = null;
+        var currentPayment = null;
+
+
+        // LOGIN FUNCTION
+
+        function login() {
+
+            var username =
+                document.getElementById("username").value;
+
+            var password =
+                document.getElementById("password").value;
+
+            if (username === "admin" && password === "admin123") {
+
+                document.getElementById("login").style.display = "none";
+
+                document.getElementById("dashboard").style.display = "block";
+
+                document.getElementById("loginError").innerHTML = "";
+
+                history.replaceState({page: "home"}, "", "#home");
+
+            } else {
+
+                document.getElementById("loginError").innerHTML =
+                    "Invalid Username or Password";
+
+            }
+
+        }
+
+
+        // SHIPMENT FUNCTION
+
+        function addShipment() {
+
+            var id = document.getElementById("shipmentId").value;
+            var customer = document.getElementById("customerName").value;
+            var contact = document.getElementById("contactNumber").value;
+            var pickup = document.getElementById("pickupLocation").value;
+            var destination = document.getElementById("destination").value;
+            var date = document.getElementById("shipmentDate").value;
+            var packageType = document.getElementById("packageType").value;
+            var fragile = document.getElementById("fragile").checked;
+
+            if (!id || !customer || !contact || !pickup ||
+                !destination || !date || !packageType) {
+
+                document.getElementById("shipmentMessage").innerHTML =
+                    "Please fill all shipment details.";
+
+                return;
+            }
+
+            if (shipments.some(s => s.id === id)) {
+
+                document.getElementById("shipmentMessage").innerHTML =
+                    "Shipment ID already exists.";
+
+                return;
+            }
+
+            var shipment = {
+                id: id,
+                customer: customer,
+                contact: contact,
+                pickup: pickup,
+                destination: destination,
+                date: date,
+                packageType: packageType,
+                fragile: fragile,
+                driver: "Not Assigned",
+                status: "Pending"
+            };
+
+            shipments.push(shipment);
+
+            document.getElementById("shipmentMessage").innerHTML =
+                "Shipment added successfully!";
+
+            document.getElementById("shipmentList").innerHTML =
+                "Shipment ID: " + id +
+                " | Customer: " + customer +
+                " | Destination: " + destination;
+
+            var option = document.createElement("option");
+            option.value = id;
+            option.text = id;
+
+            document.getElementById("assignShipment").add(option);
+
+            updateDashboard();
+
+        }
+
+
+        // DRIVER FUNCTION
+
+        function addDriver() {
+
+            var id = document.getElementById("driverId").value;
+            var name = document.getElementById("driverName").value;
+            var contact = document.getElementById("driverContact").value;
+            var vehicle = document.getElementById("vehicleNumber").value;
+
+            if (!id || !name || !contact || !vehicle) {
+
+                document.getElementById("driverMessage").innerHTML =
+                    "Please fill all driver details.";
+
+                return;
+            }
+
+            if (drivers.some(d => d.id === id)) {
+
+                document.getElementById("driverMessage").innerHTML =
+                    "Driver ID already exists.";
+
+                return;
+            }
+
+            drivers.push({
+                id: id,
+                name: name,
+                contact: contact,
+                vehicle: vehicle
+            });
+
+            document.getElementById("driverMessage").innerHTML =
+                "Driver added successfully!";
+
+            document.getElementById("driverList").innerHTML =
+                "Driver ID: " + id +
+                " | Name: " + name +
+                " | Vehicle: " + vehicle;
+
+            var option = document.createElement("option");
+            option.value = id;
+            option.text = id;
+
+            document.getElementById("assignDriver").add(option);
+
+            updateDashboard();
+
+        }
+
+
+        // ASSIGN DRIVER FUNCTION
+
+        function assignDriver() {
+
+            var shipmentId =
+                document.getElementById("assignShipment").value;
+
+            var driverId =
+                document.getElementById("assignDriver").value;
+
+            var shipment = shipments.find(s => s.id === shipmentId);
+
+            var driver = drivers.find(d => d.id === driverId);
+
+            if (!shipment || !driver) {
+
+                document.getElementById("assignMessage").innerHTML =
+                    "Please select shipment and driver.";
+
+                return;
+            }
+
+            shipment.driver = driver.name;
+
+            document.getElementById("assignMessage").innerHTML =
+                "Driver " + driver.name +
+                " assigned successfully to shipment " + shipmentId;
+
+        }
+
+
+        // TRACKING FUNCTION
+
+        function trackShipment() {
+
+            var id = document.getElementById("trackShipmentId").value;
+
+            var shipment = shipments.find(s => s.id === id);
+
+            if (!shipment) {
+
+                document.getElementById("trackingMessage").innerHTML =
+                    "Shipment not found.";
+
+                return;
+            }
+
+            currentShipment = shipment;
+
+            document.getElementById("trackingMessage").innerHTML =
+                "Shipment found successfully.";
+
+            document.getElementById("trackCustomer").innerHTML =
+                "Customer: " + shipment.customer;
+
+            document.getElementById("trackDestination").innerHTML =
+                "Destination: " + shipment.destination;
+
+            document.getElementById("trackDriver").innerHTML =
+                "Driver: " + shipment.driver;
+
+            document.getElementById("orderStatus").value =
+                shipment.status;
+
+        }
+
+
+        // UPDATE DELIVERY STATUS
+
+        function updateDelivery() {
+
+            if (!currentShipment) {
+
+                document.getElementById("deliveryMessage").innerHTML =
+                    "Please track a shipment first.";
+
+                return;
+            }
+
+            currentShipment.status =
+                document.getElementById("orderStatus").value;
+
+            document.getElementById("deliveryMessage").innerHTML =
+                "Delivery status updated to " + currentShipment.status;
+
+            updateDashboard();
+
+        }
+
+
+        // PAYMENT FUNCTION
+
+        function addPayment() {
+
+            var id = document.getElementById("paymentId").value;
+            var shipmentId = document.getElementById("paymentShipmentId").value;
+            var customer = document.getElementById("paymentCustomer").value;
+            var amount = document.getElementById("amount").value;
+            var method = document.getElementById("paymentMethod").value;
+
+            if (!id || !shipmentId || !customer || !amount || !method) {
+
+                document.getElementById("paymentMessage").innerHTML =
+                    "Please fill all payment details.";
+
+                return;
+            }
+
+            if (payments.some(p => p.id === id)) {
+
+                document.getElementById("paymentMessage").innerHTML =
+                    "Payment ID already exists.";
+
+                return;
+            }
+
+            var payment = {
+                id: id,
+                shipmentId: shipmentId,
+                customer: customer,
+                amount: amount,
+                method: method,
+                status: "Pending"
+            };
+
+            payments.push(payment);
+
+            currentPayment = payment;
+
+            document.getElementById("paymentMessage").innerHTML =
+                "Payment added successfully!";
+
+            document.getElementById("paymentList").innerHTML =
+                "Payment ID: " + id +
+                " | Customer: " + customer +
+                " | Amount: ₹" + amount;
+
+            updateDashboard();
+
+        }
+
+
+        // SUCCESSFUL PAYMENT
+
+        function markSuccessful() {
+
+            if (!currentPayment) {
+
+                document.getElementById("paymentMessage").innerHTML =
+                    "Please add a payment first.";
+
+                return;
+            }
+
+            currentPayment.status = "Successful";
+
+            document.getElementById("paymentMessage").innerHTML =
+                "Payment Successful!";
+
+            updateDashboard();
+
+        }
+
+
+        // FAILED PAYMENT
+
+        function markFailed() {
+
+            if (!currentPayment) {
+
+                document.getElementById("paymentMessage").innerHTML =
+                    "Please add a payment first.";
+
+                return;
+            }
+
+            currentPayment.status = "Failed";
+
+            document.getElementById("paymentMessage").innerHTML =
+                "Payment Failed!";
+
+            updateDashboard();
+
+        }
+
+
+        // RECEIPT FUNCTION
+
+        function generateReceipt() {
+
+            if (!currentPayment) {
+
+                document.getElementById("paymentMessage").innerHTML =
+                    "Please add a payment first.";
+
+                return;
+            }
+
+            document.getElementById("receipt").style.display = "block";
+
+            document.getElementById("receiptId").innerHTML =
+                "Payment ID: " + currentPayment.id;
+
+            document.getElementById("receiptShipment").innerHTML =
+                "Shipment ID: " + currentPayment.shipmentId;
+
+            document.getElementById("receiptCustomer").innerHTML =
+                "Customer: " + currentPayment.customer;
+
+            document.getElementById("receiptAmount").innerHTML =
+                "Amount: ₹" + currentPayment.amount;
+
+            document.getElementById("receiptMethod").innerHTML =
+                "Payment Method: " + currentPayment.method;
+
+            document.getElementById("receiptStatus").innerHTML =
+                "Payment Status: " + currentPayment.status;
+
+        }
+
+
+        // REPORT FUNCTION
+
+        function generateReport() {
+
+            var delivered = shipments.filter(
+                s => s.status === "Delivered"
+            ).length;
+
+            var successful = payments.filter(
+                p => p.status === "Successful"
+            ).length;
+
+            document.getElementById("reportShipments").innerHTML =
+                "Total Shipments: " + shipments.length;
+
+            document.getElementById("reportDrivers").innerHTML =
+                "Total Drivers: " + drivers.length;
+
+            document.getElementById("reportDelivered").innerHTML =
+                "Delivered Shipments: " + delivered;
+
+            document.getElementById("reportPayments").innerHTML =
+                "Successful Payments: " + successful;
+
+        }
+
+
+        // DASHBOARD UPDATE
+
+        function updateDashboard() {
+
+            document.getElementById("totalShipments").innerHTML =
+                shipments.length;
+
+            document.getElementById("totalDrivers").innerHTML =
+                drivers.length;
+
+            document.getElementById("deliveredShipments").innerHTML =
+                shipments.filter(s => s.status === "Delivered").length;
+
+            document.getElementById("successfulPayments").innerHTML =
+                payments.filter(p => p.status === "Successful").length;
+
+        }
+
+
+        // NAVIGATION FUNCTION
+
+        function renderPage(page) {
+
+            document.getElementById("dashboard").style.display =
+                page === "home" ? "block" : "none";
+
+            document.getElementById("helpPage").style.display =
+                page === "help" ? "block" : "none";
+
+        }
+
+
+        function showPage(page) {
+
+            var hash = page === "help" ? "#help" : "#home";
+
+            history.pushState({page: page}, "", hash);
+
+            renderPage(page);
+
+        }
+
+
+        window.addEventListener("popstate", function() {
+
+            var page = location.hash === "#help" ? "help" : "home";
+
+            renderPage(page);
+
+        });
+
+
+        // OPEN NEW WINDOW
+
+        function openHelpWindow() {
+
+            var newWindow = window.open("", "_blank");
+
+            newWindow.document.write(
+                "<html><head><title>Logistics Help Window</title></head>" +
+                "<body><h1 id='helpTitle'>Logistics Help Window</h1>" +
+                "<p>Welcome to Logistics Management System</p></body></html>"
+            );
+
+            newWindow.document.close();
+
+        }
+
+
+        // LOGOUT FUNCTION
+
+        function logout() {
+
+            document.getElementById("dashboard").style.display = "none";
+
+            document.getElementById("helpPage").style.display = "none";
+
+            document.getElementById("login").style.display = "block";
+
+            document.getElementById("username").value = "";
+
+            document.getElementById("password").value = "";
+
+            document.getElementById("loginError").innerHTML = "";
+
+            shipments = [];
+            drivers = [];
+            payments = [];
+
+            currentShipment = null;
+            currentPayment = null;
+
+            updateDashboard();
+
+            document.getElementById("shipmentList").innerHTML = "";
+            document.getElementById("driverList").innerHTML = "";
+            document.getElementById("paymentList").innerHTML = "";
+
+            document.getElementById("receipt").style.display = "none";
+
+            history.replaceState({page: "login"}, "", location.pathname);
+
+        }
+
+
+        // INITIAL PAGE
+
+        if (location.hash === "#help") {
+            renderPage("help");
+        }
+
+    </script>
+
+</body>
+</html>
